@@ -1,0 +1,7 @@
+# ignore large raw files
+data/raw/*.csv
+*.db
+*.db-journal
+# ignore temp files
+~$*.xlsx
+.DS_Store
