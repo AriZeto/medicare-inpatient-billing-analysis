@@ -1,5 +1,6 @@
 # ignore large raw files
 data/raw/*.csv
+data/raw/*.CSV
 *.db
 *.db-journal
 # ignore temp files
