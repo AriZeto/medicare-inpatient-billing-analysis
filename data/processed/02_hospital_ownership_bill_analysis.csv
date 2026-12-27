@@ -1,0 +1,11 @@
+Hospital Ownership,"COUNT(DISTINCT ""Facility ID"")",SUM(Tot_Dschrgs),"ROUND(SUM(Avg_Submtd_Cvrd_Chrg * Tot_Dschrgs) / SUM(Tot_Dschrgs), 2)","ROUND(SUM(Avg_Mdcr_Pymt_Amt * Tot_Dschrgs) / SUM(Tot_Dschrgs) , 2)"
+Government - Federal,15,14535,98287.14,15820.19
+Government - Hospital District or Authority,196,314251,89277.18,15163.27
+Government - Local,127,112077,69008.16,15607.72
+Government - State,38,116043,109816.9,21281.14
+Physician,58,28633,112091.46,17805.4
+Proprietary,561,611483,133866.18,13216.47
+Tribal,3,406,19125.8,13875.57
+Voluntary non-profit - Church,194,372647,77056.58,14588.27
+Voluntary non-profit - Other,229,352613,106785.53,17078.65
+Voluntary non-profit - Private,1433,3016444,84516.88,15142.75
