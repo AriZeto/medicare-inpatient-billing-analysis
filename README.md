@@ -1,14 +1,22 @@
 # Medicare Inpatient Billing & Hospital Quality Analysis
 
-This project looks at CMS Medicare inpatient billing data alongside hospital ownership and star ratings. I wanted to see how much hospitals bill compared to what Medicare actually pays, and whether that gap changes by ownership type or rating.
+This project looks at CMS Medicare inpatient billing data alongside hospital ownership and star ratings. I wanted to see how much hospitals bill compared to what Medicare actually pays, and whether that gap changes by ownership type, rating, or state.
+
+## Interactive Dashboard
+**[View the U.S. Hospital Inpatient Billing & Quality Analysis on Tableau Public](https://public.tableau.com/views/UnitedStatesHospitalInpatientBillingQualityAnalysis/HospitalInpatientBillingQualityDashboard?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)**
+
+![U.S. Hospital Inpatient Billing & Quality Analysis Dashboard](images/dashboard_visual.png)
 
 ## Data
-* Inpatient billing: 145,879 rows across 2,906 hospitals
-* Hospital info: 5,435 hospitals (ownership type, CMS star rating, location)
+* **Inpatient billing** (145,879 rows across 2,906 hospitals): [CMS Medicare Inpatient Hospitals - by Provider and Service](https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider-and-service)
+* **Hospital info** (5,435 hospitals, ownership type, CMS star rating, location): [CMS Hospital General Information](https://data.cms.gov/provider-data/dataset/xubh-q36u)
+
+*(Note: Raw CSV files are excluded from this repository via `.gitignore`. To reproduce the analysis, download the files above and place them in `data/raw/`)*
 
 ## What I Did
 1. **SQLite:** Loaded both datasets, joined them, and checked that the join matched properly without losing rows unexpectedly. Wrote queries to group the data by ownership type and star rating, then exported the summary CSVs.
 2. **Excel (`hospital_bill_analysis.xlsx`):** Used those CSVs to make summary tables, a PivotTable, and charts comparing billed charges, Medicare payments, and markup ratios.
+3. **Tableau Public:** Built an interactive 2x2 dashboard combining ownership billing disparities, markup ratios by ownership, billing across 1-5 star ratings, and a state-level markup ratio map.
 
 ## Findings
 
@@ -35,7 +43,7 @@ This project looks at CMS Medicare inpatient billing data alongside hospital own
 
 ### Star Ratings (`03_Star_Summary`)
 
-*2,632 hospitals total*
+*2,632 hospitals total (excludes a total of 274 hospitals without a CMS star rating)*
 
 | Star Rating | Hospitals | Avg Billed Charge | Avg Medicare Payment | Avg Markup Ratio |
 | :--- | :---: | :---: | :---: | :---: |
@@ -52,5 +60,5 @@ This project looks at CMS Medicare inpatient billing data alongside hospital own
 
 ![Avg Billed Charge vs Avg Medicare Payment by Star Rating](images/star_rating_billing.jpg)
 
-## Next Steps
-Build a Tableau Public dashboard to explore the numbers by state, ownership type, and star rating.
+### State Markup Ratios
+* Depending on the state, hospitals bill anywhere from 1.21x to 10.39x what Medicare pays on average.
